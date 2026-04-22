@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trade Approval System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <span class="logo">▲ Validus</span>
+  <span class="subtitle">Trade Approval System</span>
+  <div class="user-area">
+    <label>Acting as</label>
+    <input id="current-user" type="text" value="User1" placeholder="User ID" />
+  </div>
+</header>
+
+<!-- SIDEBAR: Create Trade -->
+<aside>
+  <h2>New Trade</h2>
+  <div class="form-group">
+    <label>Trading Entity</label>
+    <input id="f-entity" type="text" value="Acme Corp" />
+  </div>
+  <div class="form-group">
+    <label>Counterparty</label>
+    <input id="f-counterparty" type="text" value="Global Bank" />
+  </div>
+  <div class="form-group">
+    <label>Direction</label>
+    <select id="f-direction">
+      <option value="Buy">Buy</option>
+      <option value="Sell">Sell</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Notional Currency</label>
+    <select id="f-currency">
+      <option>EUR</option><option>USD</option><option>GBP</option>
+      <option>JPY</option><option>CHF</option><option>AUD</option>
+      <option>CAD</option><option>NZD</option><option>SGD</option>
+      <option>HKD</option><option>NOK</option><option>SEK</option>
+      <option>DKK</option><option>CNY</option><option>MXN</option>
+      <option>TRY</option><option>ZAR</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Notional Amount</label>
+    <input id="f-amount" type="number" value="1000000" min="1" />
+  </div>
+  <div class="form-group">
+    <label>Underlying (e.g. EURUSD)</label>
+    <input id="f-underlying" type="text" value="EURUSD" maxlength="6" />
+  </div>
+  <div class="form-group">
+    <label>Trade Date</label>
+    <input id="f-trade-date" type="date" />
+  </div>
+  <div class="form-group">
+    <label>Value Date</label>
+    <input id="f-value-date" type="date" />
+  </div>
+  <div class="form-group">
+    <label>Delivery Date</label>
+    <input id="f-delivery-date" type="date" />
+  </div>
+  <button class="btn btn-primary btn-full" onclick="createTrade()">Create Trade</button>
+</aside>
+
+<!-- TRADE LIST -->
+<main id="trade-list-panel">
+  <div class="panel-header">
+    <h2>Trades</h2>
+    <button class="btn btn-ghost btn-sm" onclick="loadTrades()">↻ Refresh</button>
+    <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+  </div>
+  <div class="filter-row" id="filter-row">
+    <button class="chip active" onclick="setFilter(this, '')">All</button>
+    <button class="chip" onclick="setFilter(this, 'Draft')">Draft</button>
+    <button class="chip" onclick="setFilter(this, 'PendingApproval')">Pending</button>
+    <button class="chip" onclick="setFilter(this, 'NeedsReapproval')">Reapproval</button>
+    <button class="chip" onclick="setFilter(this, 'Approved')">Approved</button>
+    <button class="chip" onclick="setFilter(this, 'SentToCounterparty')">Sent</button>
+    <button class="chip" onclick="setFilter(this, 'Executed')">Executed</button>
+    <button class="chip" onclick="setFilter(this, 'Cancelled')">Cancelled</button>
+  </div>
+  <hr class="divider" />
+  <div id="trade-list"></div>
+</main>
+
+<!-- DETAIL PANEL -->
+<section id="detail-panel">
+  <div class="empty-state" id="empty-state">
+    <span style="font-size:32px">📋</span>
+    <span>Select a trade to view details</span>
+  </div>
+  <div id="trade-detail" style="display:none"></div>
+</section>
+
+<!-- ACTION MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3 id="modal-title">Action</h3>
+    <div id="modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmModal()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
